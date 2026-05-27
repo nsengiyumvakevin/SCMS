@@ -58,3 +58,15 @@ exports.updateShipment = async (req, res) => {
     res.status(500).json({ message: 'Server error', error: err.message });
   }
 };
+
+//@desc   Delete shipment 
+//@route  DELETE /api/shipments/:id
+exports.deleteShipment = async (req, res) => {
+  try{
+   const shipment = await Shipment.findByIdAndDelete(req.params.id);
+   if(!shipment) return res.status(404).json({ message: 'Shipment not found' });
+   res.json({ message: 'Shipment deleted successfully' });
+  }catch(error){
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+}

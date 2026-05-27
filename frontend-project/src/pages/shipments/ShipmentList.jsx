@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import api from '../../services/api'; // ✅ Verify this path matches your axios instance
+import api from '../../services/api'; //  this path matches your axios instance
 
 export default function ShipmentList() {
-  // ✅ Initialize with empty arrays (defensive)
+  //  Initialize with empty arrays (defensive)
   const [shipments, setShipments] = useState([]);
   const [suppliers, setSuppliers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -14,7 +14,7 @@ export default function ShipmentList() {
     fetchData();
   }, []);
 
-  // ✅ Properly defined async function
+  //  Properly defined async function
   const fetchData = async () => {
     try {
       setLoading(true);
@@ -25,7 +25,7 @@ export default function ShipmentList() {
         api.get('/suppliers')
       ]);
       
-      // ✅ Defensive: normalize both data shapes
+      // defensive: normalize both data shapes
       const shipmentsData = Array.isArray(shipmentsRes.data?.data)
         ? shipmentsRes.data.data
         : Array.isArray(shipmentsRes.data)
@@ -42,7 +42,7 @@ export default function ShipmentList() {
     } catch (err) {
       console.error('Fetch error:', err);
       setError(err.response?.data?.error || err.message || 'Failed to fetch data');
-      // ✅ Keep empty arrays on error
+      //  Keep empty arrays on error
       setShipments([]);
       setSuppliers([]);
     } finally {
@@ -61,30 +61,30 @@ export default function ShipmentList() {
     }
   };
 
-  // ✅ Safe lookup with optional chaining
+  //  Safe lookup with optional chaining
   const getSupplierName = (supplierId) => {
     if (!supplierId || !Array.isArray(suppliers)) return 'N/A';
     const supplier = suppliers.find(s => s._id === supplierId);
     return supplier ? supplier.supplierName : 'N/A';
   };
 
-  // ✅ Safe filtering with array check
+  //  Safe filtering with array check
   const filteredShipments = Array.isArray(shipments)
     ? (filter === 'all' 
         ? shipments 
         : shipments.filter(s => s?.shipmentStatus === filter))
     : [];
 
-  // ✅ Loading state check BEFORE accessing data
+  //  Loading state check BEFORE accessing data
   if (loading) return <div className="loading">Loading shipments...</div>;
   
-  // ✅ Error state with retry option
+  //  Error state with retry option
   if (error) {
     return (
       <div>
         <div className="error">⚠️ {error}</div>
         <button onClick={fetchData} className="btn mt-4">
-          🔄 Retry
+           Retry
         </button>
       </div>
     );
@@ -114,7 +114,7 @@ export default function ShipmentList() {
         </div>
       </div>
 
-      {/* ✅ Safe length check */}
+      {/*  Safe length check */}
       {!Array.isArray(filteredShipments) || filteredShipments.length === 0 ? (
         <div className="card">
           No shipments found. <Link to="/shipments/new" className="text-indigo-600 hover:underline">Create one</Link>

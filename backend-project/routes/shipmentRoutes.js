@@ -4,12 +4,14 @@ const {
   getAllShipments,
   getShipmentById,
   createShipment,
-  updateShipment
+  updateShipment,
+  deleteShipment
 } = require('../controllers/shipmentController');
 
 router.get('/', getAllShipments);
 router.get('/:id', getShipmentById);
 router.post('/', createShipment);
 router.put('/:id', updateShipment);
+router.delete('/:id', deleteShipment);
 
 module.exports = router;
