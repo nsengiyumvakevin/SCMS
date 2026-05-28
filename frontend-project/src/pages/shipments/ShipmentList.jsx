@@ -63,7 +63,11 @@ export default function ShipmentList() {
 
   //  Safe lookup with optional chaining
   const getSupplierName = (supplierId) => {
-    if (!supplierId || !Array.isArray(suppliers)) return 'N/A';
+    if (!supplierId) return 'N/A';
+    if (typeof supplierId === 'object' && supplierId.supplierName) {
+      return supplierId.supplierName;
+    }
+    if (!Array.isArray(suppliers)) return 'N/A';
     const supplier = suppliers.find(s => s._id === supplierId);
     return supplier ? supplier.supplierName : 'N/A';
   };

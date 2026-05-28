@@ -4,9 +4,9 @@ import "../index.css"
 
 function Navbar(){
     const navItems=[
-        {path:"/supplier",label:"supplier"},
-        {path:"/shipment",label:"shipment"},
-        {path:"/delivery",label:"delivery"},
+        {path:"/suppliers",label:"suppliers"},
+        {path:"/shipments",label:"shipments"},
+        {path:"/deliveries",label:"deliveries"},
     ]
 return(
     <nav
@@ -26,5 +26,4 @@ return(
     </nav>
 )
 }
-
 export default Navbar

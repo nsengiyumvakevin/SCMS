@@ -1,4 +1,4 @@
-const Delivery = require('../models/Delivery');
+const Delivery = require('../models/delivery');
 
 // @desc    Get all deliveries
 // @route   GET /api/deliveries

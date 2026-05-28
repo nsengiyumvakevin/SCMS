@@ -62,7 +62,11 @@ export default function DeliveryList() {
 
   // ✅ Safe lookup with optional chaining
   const getShipmentNumber = (shipmentId) => {
-    if (!shipmentId || !Array.isArray(shipments)) return 'N/A';
+    if (!shipmentId) return 'N/A';
+    if (typeof shipmentId === 'object' && shipmentId.shipmentNumber) {
+      return `#${shipmentId.shipmentNumber}`;
+    }
+    if (!Array.isArray(shipments)) return 'N/A';
     const shipment = shipments.find(s => s._id === shipmentId);
     return shipment ? `#${shipment.shipmentNumber}` : 'N/A';
   };

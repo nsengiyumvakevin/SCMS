@@ -1,4 +1,4 @@
-const Supplier = require('../models/Supplier');
+const Supplier = require('../models/supplier');
 
 // @desc    Get all suppliers
 // @route   GET /api/supplier

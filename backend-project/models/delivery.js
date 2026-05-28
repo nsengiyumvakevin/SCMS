@@ -11,7 +11,7 @@ const DeliverySchema = new mongoose.Schema({
     required: true
   },
   quantityDelivered: {
-    type: String, // Consider changing to Number if it's numeric
+    type: Number,
     required: true
   },
   deliveryStatus: {
